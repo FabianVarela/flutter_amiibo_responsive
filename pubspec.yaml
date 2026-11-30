@@ -14,7 +14,7 @@ dependencies:
   equatable: ^3.0.0
   flutter:
     sdk: flutter
-  flutter_bloc: ^9.1.1
+  flutter_bloc: ^9.1.2
   flutter_hooks: ^0.21.4
   flutter_web_plugins:
     sdk: flutter
