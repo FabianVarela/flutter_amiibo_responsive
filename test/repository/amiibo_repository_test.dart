@@ -21,7 +21,7 @@ void main() {
     test('should get a future with a $List of $AmiiboModel '
         'when getAmiiboList is called', () async {
       // arrange
-      final futureValueList = Future.value([amiiboModel]);
+      final futureValueList = Future.syncValue([amiiboModel]);
 
       when(
         () => mockAmiiboClient.getAmiiboList(
@@ -55,7 +55,7 @@ void main() {
     test('should get a future with an $AmiiboModel detail '
         'when getAmiiboItem is called', () async {
       // arrange
-      final futureValue = Future.value(amiiboModel);
+      final futureValue = Future.syncValue(amiiboModel);
 
       when(
         () => mockAmiiboClient.getAmiiboItem(any(), any()),

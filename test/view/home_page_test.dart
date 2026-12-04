@@ -40,14 +40,14 @@ void main() {
           key: any(named: 'key'),
           name: any(named: 'name'),
         ),
-      ).thenAnswer((_) => Future.value([]));
+      ).thenAnswer((_) => Future.syncValue([]));
 
       when(
         () => mockAmiiboClient.getAmiiboSeriesList(
           key: any(named: 'key'),
           name: any(named: 'name'),
         ),
-      ).thenAnswer((_) => Future.value([]));
+      ).thenAnswer((_) => Future.syncValue([]));
 
       amiiboRouterDelegate = AmiiboRouterDelegate();
       amiiboInfoParser = AmiiboInfoParser();
@@ -103,7 +103,7 @@ void main() {
             gameSeries: any(named: 'gameSeries'),
             amiiboSeries: any(named: 'amiiboSeries'),
           ),
-        ).thenAnswer((_) => Future.value([amiiboModel]));
+        ).thenAnswer((_) => Future.syncValue([amiiboModel]));
         await pumpMainScreen(tester);
 
         expect(
@@ -153,7 +153,7 @@ void main() {
               gameSeries: any(named: 'gameSeries'),
               amiiboSeries: any(named: 'amiiboSeries'),
             ),
-          ).thenAnswer((_) => Future.value([]));
+          ).thenAnswer((_) => Future.syncValue([]));
           await pumpMainScreen(tester);
 
           expect(
@@ -204,10 +204,10 @@ void main() {
             gameSeries: any(named: 'gameSeries'),
             amiiboSeries: any(named: 'amiiboSeries'),
           ),
-        ).thenAnswer((_) => Future.value([amiiboModel]));
+        ).thenAnswer((_) => Future.syncValue([amiiboModel]));
         when(
           () => amiiboRepository.getAmiiboItem(any(), any()),
-        ).thenAnswer((_) => Future.value(amiiboModel));
+        ).thenAnswer((_) => Future.syncValue(amiiboModel));
 
         await pumpMainScreen(tester);
 
@@ -258,7 +258,7 @@ void main() {
               name: any(named: 'name'),
             ),
           ).thenAnswer(
-            (_) => Future.value([
+            (_) => Future.syncValue([
               const GameSeriesModel(key: '0x000', name: 'Super Smash Bros.'),
             ]),
           );
@@ -269,7 +269,7 @@ void main() {
               gameSeries: any(named: 'gameSeries'),
               amiiboSeries: any(named: 'amiiboSeries'),
             ),
-          ).thenAnswer((_) => Future.value([amiiboModel]));
+          ).thenAnswer((_) => Future.syncValue([amiiboModel]));
 
           await pumpMainScreen(tester);
           await tester.pumpAndSettle();
@@ -319,7 +319,7 @@ void main() {
               name: any(named: 'name'),
             ),
           ).thenAnswer(
-            (_) => Future.value([
+            (_) => Future.syncValue([
               const AmiiboSeriesModel(key: '0x05', name: 'Animal Crossing'),
             ]),
           );
@@ -330,7 +330,7 @@ void main() {
               gameSeries: any(named: 'gameSeries'),
               amiiboSeries: any(named: 'amiiboSeries'),
             ),
-          ).thenAnswer((_) => Future.value([amiiboModel]));
+          ).thenAnswer((_) => Future.syncValue([amiiboModel]));
 
           await pumpMainScreen(tester);
           await tester.pumpAndSettle();

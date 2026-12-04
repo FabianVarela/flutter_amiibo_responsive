@@ -33,14 +33,14 @@ void main() {
         key: any(named: 'key'),
         name: any(named: 'name'),
       ),
-    ).thenAnswer((_) => Future.value([]));
+    ).thenAnswer((_) => Future.syncValue([]));
 
     when(
       () => mockAmiiboClient.getAmiiboSeriesList(
         key: any(named: 'key'),
         name: any(named: 'name'),
       ),
-    ).thenAnswer((_) => Future.value([]));
+    ).thenAnswer((_) => Future.syncValue([]));
 
     amiiboRouterDelegate = AmiiboRouterDelegate();
     amiiboInfoParser = AmiiboInfoParser();
@@ -74,7 +74,7 @@ void main() {
       ).thenAnswer(
         (_) => Future.delayed(
           const Duration(milliseconds: 100),
-          () => Future.value([amiiboModel]),
+          () => Future.syncValue([amiiboModel]),
         ),
       );
 

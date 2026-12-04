@@ -32,7 +32,7 @@ void main() {
             name: any(named: 'name'),
           ),
         ).thenAnswer(
-          (_) => Future.value([amiiboSeriesModel1, amiiboSeriesModel2]),
+          (_) => Future.syncValue([amiiboSeriesModel1, amiiboSeriesModel2]),
         );
 
         return AmiiboSeriesCubit(mockAmiiboRepository);
@@ -96,7 +96,7 @@ void main() {
             name: any(named: 'name'),
           ),
         ).thenAnswer(
-          (_) => Future.value(
+          (_) => Future.syncValue(
             [amiiboSeriesModel1, duplicate, amiiboSeriesModel2],
           ),
         );

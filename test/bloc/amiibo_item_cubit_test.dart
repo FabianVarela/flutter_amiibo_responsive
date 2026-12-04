@@ -20,7 +20,7 @@ void main() {
       build: () {
         when(
           () => mockAmiiboRepository.getAmiiboItem(any(), any()),
-        ).thenAnswer((_) => Future.value(amiiboModel));
+        ).thenAnswer((_) => Future.syncValue(amiiboModel));
 
         return AmiiboItemCubit(mockAmiiboRepository);
       },
