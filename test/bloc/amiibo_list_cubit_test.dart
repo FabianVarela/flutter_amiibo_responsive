@@ -24,7 +24,7 @@ void main() {
             gameSeries: any(named: 'gameSeries'),
             amiiboSeries: any(named: 'amiiboSeries'),
           ),
-        ).thenAnswer((_) => Future.value([amiiboModel]));
+        ).thenAnswer((_) => Future.syncValue([amiiboModel]));
 
         return AmiiboListCubit(mockAmiiboRepository);
       },

@@ -31,7 +31,9 @@ void main() {
             key: any(named: 'key'),
             name: any(named: 'name'),
           ),
-        ).thenAnswer((_) => Future.value([gameSeriesModel1, gameSeriesModel2]));
+        ).thenAnswer(
+          (_) => Future.syncValue([gameSeriesModel1, gameSeriesModel2]),
+        );
 
         return GameSeriesCubit(mockAmiiboRepository);
       },
@@ -94,7 +96,13 @@ void main() {
             name: any(named: 'name'),
           ),
         ).thenAnswer(
-          (_) => Future.value([gameSeriesModel1, duplicate, gameSeriesModel2]),
+          (_) {
+            return Future.syncValue([
+              gameSeriesModel1,
+              duplicate,
+              gameSeriesModel2,
+            ]);
+          },
         );
 
         return GameSeriesCubit(mockAmiiboRepository);

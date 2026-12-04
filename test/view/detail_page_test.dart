@@ -38,14 +38,14 @@ void main() {
           key: any(named: 'key'),
           name: any(named: 'name'),
         ),
-      ).thenAnswer((_) => Future.value([]));
+      ).thenAnswer((_) => Future.syncValue([]));
 
       when(
         () => mockAmiiboClient.getAmiiboSeriesList(
           key: any(named: 'key'),
           name: any(named: 'name'),
         ),
-      ).thenAnswer((_) => Future.value([]));
+      ).thenAnswer((_) => Future.syncValue([]));
 
       amiiboRouterDelegate = AmiiboRouterDelegate();
       amiiboInfoParser = AmiiboInfoParser();
@@ -100,7 +100,7 @@ void main() {
           gameSeries: any(named: 'gameSeries'),
           amiiboSeries: any(named: 'amiiboSeries'),
         ),
-      ).thenAnswer((_) => Future.value([amiiboModel]));
+      ).thenAnswer((_) => Future.syncValue([amiiboModel]));
 
       if (hasError) {
         when(
@@ -109,7 +109,7 @@ void main() {
       } else {
         when(
           () => amiiboRepository.getAmiiboItem(any(), any()),
-        ).thenAnswer((_) => Future.value(amiiboModel));
+        ).thenAnswer((_) => Future.syncValue(amiiboModel));
       }
 
       await pumpMainScreen(tester);
